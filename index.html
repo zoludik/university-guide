@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Путеводитель по университетам</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Путеводитель по университетам</h1>
+      <p class="hero__subtitle">Выбирайте направление, сравнивайте вузы и находите идеальный вариант для поступления.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Фильтр университетов">
+      <label for="directionFilter">Фильтр по направлению обучения</label>
+      <select id="directionFilter">
+        <option value="all">Все направления</option>
+      </select>
+    </section>
+
+    <section>
+      <h2>Список университетов</h2>
+      <div id="universitiesList" class="cards" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state hidden">По выбранному направлению пока нет университетов.</p>
+    </section>
+  </main>
+
+  <template id="universityCardTemplate">
+    <article class="card">
+      <img class="card__image" alt="" />
+      <div class="card__content">
+        <h3 class="card__title"></h3>
+        <p class="card__description"></p>
+
+        <div class="card__meta">
+          <p><strong>Факультеты:</strong> <span class="card__faculties"></span></p>
+          <p><strong>Телефон:</strong> <a class="card__phone" href="#"></a></p>
+          <p><strong>Сайт:</strong> <a class="card__site" target="_blank" rel="noopener noreferrer">Официальный сайт</a></p>
+        </div>
+
+        <button class="card__details-btn" type="button">Подробнее</button>
+        <div class="card__details hidden"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
