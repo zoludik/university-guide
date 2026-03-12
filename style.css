@@ -103,13 +103,7 @@ h2 {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card--animated {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
+
 
 .card__image {
   width: 100%;
@@ -193,3 +187,4 @@ h2 {
     height: 170px;
   }
 }
+
