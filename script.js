@@ -195,7 +195,7 @@ const universities = [
   },
   {
     name: 'University of Toronto',
-    image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://i.pinimg.com/600x315/60/53/d5/6053d56883808363e0131377289f5548.jpg',
     description: 'Один из крупнейших университетов Канады.',
     faculties: ['Engineering', 'Medicine', 'Business'],
     phone: '+1 (416) 978-2011',
@@ -643,3 +643,4 @@ directionFilter.addEventListener('change', (event) => {
 
 populateFilter();
 renderUniversities();
+
