@@ -115,7 +115,7 @@ const universities = [
   },
   {
     name: 'Stanford University',
-    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR63_6qvZxLj7YXGiPDDuA8G88SvFYrfLWB8Q&s',
+    image: 'https://images.unsplash.com/photo-1541336032412-2048a678540d?auto=format&fit=crop&w=1200&q=80',
     description: 'Легендарный университет рядом с Кремниевой долиной.',
     faculties: ['Computer Science', 'Engineering', 'Business'],
     phone: '+1 (650) 723-2300',
@@ -125,7 +125,7 @@ const universities = [
   },
   {
     name: 'MIT',
-    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0fx4Y8TMn_0U5SmB2QXktxJwjl8Btx_YTFA&s',
+    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80',
     description: 'Ведущий технологический университет мира.',
     faculties: ['Computer Science', 'Engineering', 'Physics'],
     phone: '+1 (617) 253-1000',
@@ -135,7 +135,7 @@ const universities = [
   },
   {
     name: 'University of Oxford',
-    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxVnpcoHWZoE28tKzwC3sNYhZRBgzCmO_Z7g&s',
+    image: 'https://images.unsplash.com/photo-1599842057874-37393e9342df?auto=format&fit=crop&w=1200&q=80',
     description: 'Один из старейших университетов Европы.',
     faculties: ['Politics', 'Economics', 'Philosophy'],
     phone: '+44 1865 270000',
@@ -295,7 +295,7 @@ const universities = [
   },
   {
     name: 'University of Hong Kong',
-    image: 'https://avatars.mds.yandex.net/get-altay/14297579/2a00000195bf0b365b7fc8378fbfb9d82bbc/L_height',
+    image: 'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1200&q=80',
     description: 'Один из лучших университетов Азии.',
     faculties: ['Business', 'Engineering', 'Medicine'],
     phone: '+852 2859 2111',
@@ -303,6 +303,16 @@ const universities = [
     directions: ['Бизнес и менеджмент', 'Инженерия', 'Медицина'],
     details: 'Дополнительно: международные программы и современные кампусы.'
   },
+  {
+  name: 'Межгалактический университет INFINITY',
+  image: 'images/infinity.jpg',
+  description: 'Лучший университет галактики где быа создана вселенная и АЛАН',
+  faculties: ["Доступны все существующие напрвления"],
+  phone: '+7 777 025 6506',
+  website: 'https://www.uct.ac.za',
+  directions: ['Экология','Инженерия','Экономика',"IT"],
+  details: 'Дополнительно: Здесь вы сделаете бесконечный двигатель и воскресите Чарли Кирка.'
+},
 {
   name: 'Carnegie Mellon University',
   image: 'https://images.unsplash.com/photo-1492538368677-f6e0afe31dcc?auto=format&fit=crop&w=1200&q=80',
@@ -478,16 +488,6 @@ const universities = [
   directions: ['Юриспруденция','Бизнес и менеджмент','Инженерия'],
   details: 'Дополнительно: международные программы обучения.'
 },
-{
-  name: 'Межгалактический университет INFINITY',
-  image: 'images/infinity.jpg',
-  description: 'Лучший университет галактики где быа создана вселенная и АЛАН',
-  faculties: ["Доступны все существующие напрвления"],
-  phone: '+7 777 025 6506',
-  website: 'https://www.uct.ac.za',
-  directions: ['Экология','Инженерия','Экономика',"IT"],
-  details: 'Дополнительно: Здесь вы сделаете бесконечный двигатель и воскресите Чарли Кирка.'
-},
 
 {
   name: 'University of British Columbia',
@@ -532,7 +532,6 @@ const universities = [
   directions: ['Экология','Инженерия','Экономика'],
   details: 'Дополнительно: ведущие исследования природы и климата.'
 }
-
 ];
 
 const directionFilter = document.querySelector('#directionFilter');
@@ -590,8 +589,11 @@ function populateFilter() {
   });
 }
 
-function createCard(university) {
+function createCard(university, index = 0) {
   const card = template.content.cloneNode(true);
+  const article = card.querySelector('.card');
+  article.classList.add('card--animated');
+  article.style.setProperty('--stagger-index', String(index));
 
   const image = card.querySelector('.card__image');
   image.src = university.image;
@@ -628,8 +630,8 @@ function renderUniversities(selectedDirection = 'all') {
       ? universities
       : universities.filter((uni) => universityCategories(uni).includes(selectedDirection));
 
-  filtered.forEach((uni) => {
-    universitiesList.append(createCard(uni));
+  filtered.forEach((uni, index) => {
+    universitiesList.append(createCard(uni, index));
   });
 
   emptyState.classList.toggle('hidden', filtered.length > 0);
